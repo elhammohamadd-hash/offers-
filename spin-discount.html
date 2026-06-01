@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اسحب خصمك 🎲</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',sans-serif;background:#0a0a14;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.card{background:#0f0f1e;border-radius:28px;max-width:420px;width:100%;overflow:hidden;border:1px solid #1e1e33;padding:36px 28px 28px;text-align:center;}
+.tag{display:inline-block;background:#0d0d2a;border:1px solid #4433cc44;color:#8877ff;font-size:12px;font-weight:700;padding:5px 16px;border-radius:100px;letter-spacing:1px;margin-bottom:18px;}
+h1{font-size:28px;font-weight:900;line-height:1.3;margin-bottom:8px;}
+.sub{font-size:14px;color:#555;margin-bottom:28px;line-height:1.6;}
+
+/* form */
+.form-box{background:#111122;border:1px solid #2a2a44;border-radius:18px;padding:20px;margin-bottom:20px;text-align:right;}
+.form-label{font-size:13px;color:#8877ff;font-weight:700;margin-bottom:8px;display:block;}
+.form-input{width:100%;background:#0a0a1a;border:1px solid #2a2a44;border-radius:12px;padding:13px 16px;font-family:'Cairo',sans-serif;font-size:15px;color:#fff;outline:none;transition:border-color .2s;direction:ltr;text-align:right;}
+.form-input:focus{border-color:#4433cc;}
+.form-input::placeholder{color:#333;direction:rtl;}
+.form-note{font-size:11px;color:#333;margin-top:8px;line-height:1.5;}
+.error-msg{font-size:12px;color:#ff5555;margin-top:8px;display:none;}
+
+/* wheel */
+.wheel-wrap{position:relative;width:200px;height:200px;margin:0 auto 24px;}
+.wheel-outer{width:200px;height:200px;border-radius:50%;border:3px solid #2a2a44;display:flex;align-items:center;justify-content:center;background:#111122;position:relative;}
+.wheel-ring{position:absolute;inset:12px;border-radius:50%;border:2px dashed #3333aa33;}
+.wheel-center{width:92px;height:92px;border-radius:50%;background:#15152a;border:2px solid #4433cc33;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;position:relative;}
+.wq{font-size:34px;line-height:1;}
+.wt{font-size:11px;color:#6655cc;font-weight:700;margin-top:4px;}
+
+.spin-btn{width:100%;background:#4433cc;color:#fff;border:none;border-radius:16px;padding:17px;font-family:'Cairo',sans-serif;font-weight:900;font-size:17px;cursor:pointer;margin-bottom:16px;transition:background .2s;}
+.spin-btn:hover:not(:disabled){background:#3322bb;}
+.spin-btn:disabled{opacity:.5;cursor:not-allowed;}
+
+.result-box{background:#111122;border:1px solid #4433cc33;border-radius:16px;padding:20px;min-height:68px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.result-placeholder{font-size:13px;color:#333;}
+.result-num{font-size:48px;font-weight:900;color:#8877ff;line-height:1;}
+.result-off{font-size:13px;color:#6655cc;margin-top:6px;margin-bottom:16px;}
+.wa-btn{width:100%;background:#25D366;color:#fff;border:none;border-radius:14px;padding:14px;font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s;}
+.wa-btn:hover{background:#1ebe5a;}
+.wa-icon{width:22px;height:22px;fill:#fff;flex-shrink:0;}
+.terms{font-size:11px;color:#2a2a44;margin-top:14px;line-height:1.6;}
+.confetti-canvas{position:fixed;pointer-events:none;top:0;left:0;width:100%;height:100%;z-index:999;}
+
+/* already used */
+.used-box{background:#1a0a0a;border:1px solid #ff444433;border-radius:18px;padding:28px 20px;text-align:center;display:none;}
+.used-icon{font-size:44px;margin-bottom:12px;}
+.used-title{font-size:18px;font-weight:900;color:#ff6655;margin-bottom:8px;}
+.used-sub{font-size:13px;color:#664444;line-height:1.6;}
+</style>
+</head>
+<body>
+<canvas class="confetti-canvas" id="confetti"></canvas>
+<div class="card">
+  <div class="tag">عرض الصيف التفاعلي 🌞</div>
+  <h1>اسحب خصمك<br>الخاص فيك</h1>
+  <p class="sub">كل مشترك ياخد نسبة مختلفة بين 10% و50%<br>جرب حظك!</p>
+
+  <!-- already used message -->
+  <div class="used-box" id="usedBox">
+    <div class="used-icon">🔒</div>
+    <div class="used-title">استخدمت سحبك من قبل</div>
+    <div class="used-sub">كل رقم هاتف يحق له سحب واحد فقط<br>تواصل معنا على واتساب إذا عندك استفسار</div>
+  </div>
+
+  <!-- main content -->
+  <div id="mainContent">
+    <!-- step 1: form -->
+    <div id="step1">
+      <div class="form-box">
+        <label class="form-label">أدخل رقم هاتفك أولاً</label>
+        <input class="form-input" type="tel" id="phoneInput" placeholder="مثال: 0091234567890" maxlength="20">
+        <div class="form-note">رقم الهاتف للتحقق فقط — كل رقم يسحب مرة واحدة</div>
+        <div class="error-msg" id="errMsg">⚠️ الرجاء إدخال رقم هاتف صحيح</div>
+      </div>
+      <button class="spin-btn" onclick="checkAndSpin()">اسحب خصمك 🎲</button>
+    </div>
+
+    <!-- step 2: wheel + result -->
+    <div id="step2" style="display:none;">
+      <div class="wheel-wrap">
+        <div class="wheel-outer">
+          <div class="wheel-ring"></div>
+          <div class="wheel-center">
+            <div class="wq" id="wq">🎰</div>
+            <div class="wt" id="wt">عم يسحب...</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-box" id="resultBox">
+        <div class="result-placeholder">عم نحضر خصمك...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="terms">كل رقم هاتف يسحب مرة واحدة فقط · الخصم صالح 24 ساعة من وقت السحب · يُطبَّق على الاشتراك الجديد أو عند التجديد فقط</div>
+</div>
+
+<script>
+const STORAGE_KEY = 'spun_phones';
+const WA_NUMBER = '004368120941010';
+const discounts = [10,15,20,25,30,35,40,45,50];
+const emojis = ['🎰','🎲','🎯','⭐','💫','🌟','✨','🎪'];
+
+function getSpunPhones(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); }
+  catch(e){ return []; }
+}
+
+function savePhone(phone){
+  const list = getSpunPhones();
+  list.push(phone);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+function normalizePhone(p){
+  return p.replace(/\s+/g,'').replace(/[^0-9+]/g,'');
+}
+
+function checkAndSpin(){
+  const raw = document.getElementById('phoneInput').value.trim();
+  const phone = normalizePhone(raw);
+  const err = document.getElementById('errMsg');
+
+  if(phone.length < 7){
+    err.style.display = 'block';
+    err.textContent = '⚠️ الرجاء إدخال رقم هاتف صحيح';
+    return;
+  }
+
+  const used = getSpunPhones();
+  if(used.includes(phone)){
+    document.getElementById('mainContent').style.display = 'none';
+    document.getElementById('usedBox').style.display = 'block';
+    return;
+  }
+
+  err.style.display = 'none';
+  savePhone(phone);
+  startSpin(phone);
+}
+
+function startSpin(phone){
+  document.getElementById('step1').style.display = 'none';
+  document.getElementById('step2').style.display = 'block';
+
+  const picked = discounts[Math.floor(Math.random()*discounts.length)];
+  const wq = document.getElementById('wq');
+  const wt = document.getElementById('wt');
+  let count = 0;
+
+  const interval = setInterval(()=>{
+    wq.textContent = emojis[count % emojis.length];
+    wq.style.transform = 'scale('+(0.8+Math.random()*0.4)+')';
+    count++;
+    if(count > 20){
+      clearInterval(interval);
+      wq.textContent = picked+'%';
+      wq.style.transform = 'scale(1)';
+      wq.style.fontSize = '26px';
+      wt.textContent = 'خصمك!';
+      showResult(picked, phone);
+      launchConfetti();
+    }
+  }, 110);
+}
+
+function showResult(pct, phone){
+  const msg = encodeURIComponent('مرحباً، سحبت خصم ' + pct + '% 🎉\nرقم هاتفي: ' + phone + '\nأريد تفعيل الخصم على اشتراكي');
+  document.getElementById('resultBox').innerHTML =
+    '<div style="text-align:center;width:100%">' +
+    '<div class="result-num">'+pct+'%</div>' +
+    '<div class="result-off">خصمك الحصري على اشتراكك الجديد أو عند التجديد — صالح 24 ساعة فقط</div>' +
+    '<button class="wa-btn" onclick="window.open(\'https://wa.me/'+WA_NUMBER+'?text='+msg+'\',\'_blank\')">' +
+    '<svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>' +
+    'فعّل خصمي على واتساب' +
+    '</button></div>';
+}
+
+function launchConfetti(){
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({length:90},()=>({
+    x:Math.random()*canvas.width, y:-10,
+    r:Math.random()*6+3, d:Math.random()*80+20,
+    color:['#8877ff','#4433cc','#ff9f44','#ff6a00','#ffb800','#25D366'][Math.floor(Math.random()*6)],
+    tilt:Math.random()*10-5, tiltAngle:0, tiltSpeed:Math.random()*0.1+0.05
+  }));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.tiltAngle+=p.tiltSpeed;
+      p.y+=(Math.cos(frame/10+p.d)+1+p.r/2)*1.5;
+      p.tilt=Math.sin(p.tiltAngle)*15;
+      ctx.beginPath(); ctx.lineWidth=p.r; ctx.strokeStyle=p.color;
+      ctx.moveTo(p.x+p.tilt+p.r/2,p.y);
+      ctx.lineTo(p.x+p.tilt,p.y+p.tilt+p.r/2);
+      ctx.stroke();
+    });
+    frame++;
+    if(frame<130) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>

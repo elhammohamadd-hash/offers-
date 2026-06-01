@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدد اشتراكك ⏳</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',sans-serif;background:#f0f2f5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.card{background:#fff;border-radius:28px;max-width:420px;width:100%;overflow:hidden;border:1px solid #e8e8e8;}
+
+.top-banner{background:#fff8f0;padding:20px 24px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #ffe0b2;}
+.banner-icon{font-size:34px;}
+.banner-title{font-size:15px;font-weight:700;color:#e65100;margin-bottom:3px;}
+.banner-sub{font-size:13px;color:#ef6c00;}
+
+.timer-bar{background:#1a1a1a;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;}
+.timer-label{font-size:12px;color:#888;}
+.timer-val{font-size:16px;font-weight:900;color:#ff9f44;letter-spacing:1px;}
+
+.divider{height:1px;background:#f0f0f0;margin:0 24px;}
+
+.section{padding:20px 24px;}
+.section-title{font-size:17px;font-weight:900;color:#111;margin-bottom:4px;}
+.section-sub{font-size:13px;color:#999;margin-bottom:18px;line-height:1.6;}
+
+.offers{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+
+/* بطاقة عادية */
+.offer-card{border-radius:16px;padding:16px 18px;cursor:pointer;transition:all .2s;border:1.5px solid #ebebeb;background:#fafafa;}
+.offer-card:hover{border-color:#ccc;}
+.offer-card.selected{border-color:#1a1a1a;background:#f5f5f5;}
+.offer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.offer-name{font-size:15px;font-weight:900;color:#111;margin-bottom:3px;}
+.offer-price-tag{font-size:12px;color:#aaa;}
+.offer-pill{border-radius:8px;padding:5px 12px;text-align:center;white-space:nowrap;}
+.pill-gray{background:#f0f0f0;}
+.pill-blue{background:#e3f2fd;border:1px solid #bbdefb;}
+.pill-orange{background:#fff3e0;border:1px solid #ffe0b2;}
+.pill-num{font-size:14px;font-weight:900;line-height:1;}
+.pill-label{font-size:10px;margin-top:1px;}
+.pill-gray .pill-num{color:#888;}
+.pill-gray .pill-label{color:#bbb;}
+.pill-blue .pill-num{color:#1565c0;}
+.pill-blue .pill-label{color:#1976d2;}
+.pill-orange .pill-num{color:#e65100;}
+.pill-orange .pill-label{color:#ef6c00;}
+.offer-perks{display:flex;flex-wrap:wrap;gap:6px;}
+.perk{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#555;background:#f5f5f5;border-radius:100px;padding:3px 10px;}
+.perk-icon{font-size:13px;}
+
+/* بطاقة مميزة */
+.featured-card{border-radius:16px;padding:18px;cursor:pointer;transition:all .2s;border:2px solid #ff8f00;background:#fffde7;margin-bottom:16px;}
+.featured-card:hover{border-color:#e65100;}
+.featured-card.selected{border-color:#e65100;background:#fff8e1;}
+.feat-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.feat-badge{display:inline-block;background:#e65100;color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:.5px;}
+.feat-discount{background:#ff6f00;color:#fff;font-size:13px;font-weight:900;padding:5px 12px;border-radius:8px;}
+.feat-title{font-size:16px;font-weight:900;color:#bf360c;margin-bottom:6px;}
+.feat-perks{display:flex;flex-wrap:wrap;gap:6px;}
+.feat-perk{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#e65100;background:#fff3e0;border:1px solid #ffe0b2;border-radius:100px;padding:3px 10px;}
+
+.check-icon{display:none;width:20px;height:20px;border-radius:50%;background:#1a1a1a;align-items:center;justify-content:center;flex-shrink:0;}
+.check-icon svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.5;}
+.offer-card.selected .check-icon{display:flex;}
+
+.cta-area{padding:0 24px 24px;}
+.cta-btn{width:100%;background:#25D366;color:#fff;border:none;border-radius:16px;padding:17px;font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s;margin-bottom:10px;}
+.cta-btn:hover{background:#1ebe5a;}
+.wa-icon{width:22px;height:22px;fill:#fff;flex-shrink:0;}
+.cta-later{width:100%;background:transparent;color:#bbb;border:none;font-family:'Cairo',sans-serif;font-size:13px;cursor:pointer;padding:6px;}
+
+.footer-note{text-align:center;font-size:11px;color:#ccc;padding:0 24px 20px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="top-banner">
+    <div class="banner-icon">⏳</div>
+    <div class="banner-text">
+      <div class="banner-title">اشتراكك على وشك الانتهاء</div>
+      <div class="banner-sub">جدد الآن واستمر في الاستمتاع بالمحتوى بدون انقطاع</div>
+    </div>
+  </div>
+
+  <div class="timer-bar">
+    <span class="timer-label">⚡ العرض الخاص ينتهي خلال</span>
+    <span class="timer-val" id="countdown">23:59:59</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">اختر باقة التجديد</div>
+    <div class="section-sub">لديك عرض حصري صالح لـ 24 ساعة فقط — استغله الآن</div>
+
+    <div class="offers">
+
+      <!-- باقة سنة عادية -->
+      <div class="offer-card" onclick="selectCard(this,'تجديد سنة — السعر العادي')">
+        <div class="offer-top">
+          <div>
+            <div class="offer-name">تجديد لمدة سنة</div>
+            <div class="offer-price-tag">السعر المعتاد — بدون عروض إضافية</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="offer-pill pill-gray">
+              <div class="pill-num">عادي</div>
+              <div class="pill-label">بدون خصم</div>
+            </div>
+            <div class="check-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>
+          </div>
+        </div>
+        <div class="offer-perks">
+          <div class="perk"><span class="perk-icon">📺</span>اشتراك كامل لسنة</div>
+          <div class="perk" style="color:#bbb;background:#f0f0f0"><span class="perk-icon">❌</span>لا يشمل تفعيل التطبيق</div>
+          <div class="perk" style="color:#bbb;background:#f0f0f0"><span class="perk-icon">❌</span>لا يشمل أشهراً مجانية</div>
+        </div>
+      </div>
+
+      <!-- باقة سنة بعرض -->
+      <div class="offer-card" onclick="selectCard(this,'تجديد سنة بالعرض — خصم 10% + تفعيل تطبيق + شهر مجاناً')">
+        <div class="offer-top">
+          <div>
+            <div class="offer-name">تجديد سنة بالعرض</div>
+            <div class="offer-price-tag">خصم 10% + مزايا إضافية حصرية</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="offer-pill pill-blue">
+              <div class="pill-num">10%</div>
+              <div class="pill-label">خصم</div>
+            </div>
+            <div class="check-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>
+          </div>
+        </div>
+        <div class="offer-perks">
+          <div class="perk"><span class="perk-icon">💰</span>خصم 10% على السعر</div>
+          <div class="perk"><span class="perk-icon">📱</span>تفعيل التطبيق مجاناً</div>
+          <div class="perk"><span class="perk-icon">🎁</span>شهر إضافي مجاناً</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- باقة سنتين مميزة -->
+    <div class="featured-card" onclick="selectFeatured(this,'تجديد سنتين — الأفضل قيمة — خصم 20% + 3 شهور + تفعيل تطبيق')">
+      <div class="feat-header">
+        <div class="feat-badge">🔥 الأفضل قيمة</div>
+        <div class="feat-discount">خصم 20%</div>
+      </div>
+      <div class="feat-title">تجديد لمدة سنتين</div>
+      <div class="feat-perks">
+        <div class="feat-perk"><span>💰</span>خصم 20% على السعر</div>
+        <div class="feat-perk"><span>🎁</span>3 شهور مجاناً</div>
+        <div class="feat-perk"><span>📱</span>تفعيل التطبيق مجاناً</div>
+      </div>
+    </div>
+
+    <div class="cta-area" style="padding:0 0 0;">
+      <button class="cta-btn" id="ctaBtn" onclick="openWA()">
+        <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        جدد اشتراكي على واتساب
+      </button>
+      <button class="cta-later" onclick="this.closest('.card').style.opacity='.5'">لاحقاً</button>
+    </div>
+  </div>
+
+  <div class="footer-note">العرض صالح لـ 24 ساعة فقط · الشروط والأحكام تطبّق</div>
+</div>
+
+<script>
+const WA = '004368120941010';
+let chosen = null;
+
+function selectCard(el, plan){
+  document.querySelectorAll('.offer-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelectorAll('.featured-card').forEach(c=>{c.style.borderColor='#ff8f00';c.style.background='#fffde7';});
+  el.classList.add('selected');
+  chosen = plan;
+  document.getElementById('ctaBtn').textContent = 'جدد هلق على واتساب ✓';
+}
+
+function selectFeatured(el, plan){
+  document.querySelectorAll('.offer-card').forEach(c=>c.classList.remove('selected'));
+  el.style.borderColor='#e65100';
+  el.style.background='#fff8e1';
+  chosen = plan;
+  const btn = document.getElementById('ctaBtn');
+  btn.textContent = '';
+  btn.innerHTML = '<svg class="wa-icon" viewBox="0 0 24 24" style="width:22px;height:22px;fill:#fff;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> جدد بالعرض الأفضل 🔥';
+}
+
+function openWA(){
+  const plan = chosen || 'تجديد الاشتراك';
+  const msg = encodeURIComponent('مرحباً، أريد تجديد اشتراكي\nالباقة المختارة: ' + plan);
+  window.open('https://wa.me/' + WA + '?text=' + msg, '_blank');
+}
+
+let total = 24*3600-1;
+const el = document.getElementById('countdown');
+setInterval(()=>{
+  if(total<=0) return;
+  total--;
+  const h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;
+  el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+},1000);
+</script>
+</body>
+</html>
